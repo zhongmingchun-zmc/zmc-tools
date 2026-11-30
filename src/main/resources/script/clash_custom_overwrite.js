@@ -86,7 +86,19 @@ function main(config) {
     };
 
     // =========================
-    // 4. 创建自动选择组
+    // 4. 创建手动选择组
+    // =========================
+
+    const manualGroupName = "🎛️ 手动选择";
+
+    const manualGroup = {
+        name: manualGroupName,
+        type: "select",
+        proxies: [...allNodeNames]
+    };
+
+    // =========================
+    // 5. 创建自动选择组
     // =========================
 
     const autoGroupName = "⚡ 自动选择";
@@ -100,10 +112,10 @@ function main(config) {
     };
 
     // =========================
-    // 5. 创建故障转移组
+    // 6. 创建故障转移组
     // =========================
 
-    const fallbackGroupName = "🛟 故障转移";
+    const fallbackGroupName = "🔁 故障转移";
 
     const fallbackGroup = {
         name: fallbackGroupName,
@@ -114,7 +126,7 @@ function main(config) {
     };
 
     // =========================
-    // 6. 创建 Proxy 主选择组
+    // 7. 创建 Proxy 主选择组
     // =========================
 
     const proxyGroupName = "🚀 Proxy";
@@ -133,11 +145,12 @@ function main(config) {
     };
 
     // =========================
-    // 7. 公共代理选项
+    // 8. 公共代理选项
     // =========================
 
     const commonProxies = [
         directGroupName,
+        manualGroupName,
         "REJECT",
         autoGroupName,
         fallbackGroupName,
@@ -146,7 +159,7 @@ function main(config) {
     ];
 
     // =========================
-    // 8. 创建服务分流代理组（含 SpeedTest、国内、国外及兜底）
+    // 9. 创建服务分流代理组（含 SpeedTest、国内、国外及兜底）
     // =========================
 
     const serviceGroupConfigs = [
@@ -183,12 +196,13 @@ function main(config) {
     }));
 
     // =========================
-    // 9. 整体替换原始代理组
+    // 10. 整体替换原始代理组
     // =========================
 
     config["proxy-groups"] = [
         proxyGroup,
         directGroup,
+        manualGroup,
         autoGroup,
         fallbackGroup,
         ...serviceGroups,
@@ -196,7 +210,7 @@ function main(config) {
     ];
 
     // =========================
-    // 10. 全量替换分流规则
+    // 11. 全量替换分流规则
     // =========================
 
     config.rules = [
@@ -361,7 +375,7 @@ function main(config) {
     ];
 
     // =========================
-    // 11. DNS 配置
+    // 12. DNS 配置
     // =========================
 
     config.dns = config.dns || {};

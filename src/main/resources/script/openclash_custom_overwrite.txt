@@ -15,7 +15,7 @@ proxy-groups:
       - "➡️直连"
       - REJECT
       - "⚡ 自动选择"
-      - "🛟 故障转移"
+      - "🔁 故障转移"
       - "🇭🇰 香港"
       - "🇯🇵 日本"
       - "🇸🇬 新加坡"
@@ -32,6 +32,11 @@ proxy-groups:
     url: "https://www.baidu.com"
     interval: &interval_value 180
 
+  # 手动选择
+  - name: "🎛️ 手动选择"
+    type: select
+    include-all: true
+
   # 自动选择
   - name: "⚡ 自动选择"
     type: url-test
@@ -40,7 +45,7 @@ proxy-groups:
     interval: *interval_value
 
   # 故障转移
-  - name: "🛟 故障转移"
+  - name: "🔁 故障转移"
     type: fallback
     include-all: true
     url: "https://www.gstatic.com/generate_204"
@@ -54,9 +59,10 @@ proxy-groups:
     type: select
     proxies: &common-proxies
       - "➡️直连"
+      - "🎛️ 手动选择"
       - REJECT
       - "⚡ 自动选择"
-      - "🛟 故障转移"
+      - "🔁 故障转移"
       - "🚀 Proxy"
       - "🇭🇰 香港"
       - "🇯🇵 日本"
